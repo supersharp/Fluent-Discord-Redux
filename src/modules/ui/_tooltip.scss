@@ -46,4 +46,22 @@
     [role="tooltip"][class*="richTooltip_"] {
         padding: 0;
     }
+
+    // Design-system tooltips fade in by animating an ancestor's opacity.
+    // Chromium disables backdrop-filter while an ancestor is translucent, so a
+    // Frost surface on the tooltip itself is see-through for the opening
+    // frames and then snaps to a blurred panel - a visible flicker when
+    // hovering guilds and folders. Host the material on the stable tooltip
+    // layer instead; only the content fades in.
+    [class*="tooltipLayer_"] {
+        background: $FrostGlassFillColor;
+        backdrop-filter: blur($FrostGlassBlur) brightness($FrostGlassBrightness) saturate($FrostGlassSaturate);
+        border-radius: $ControlRadius;
+
+        [role="tooltip"] {
+            background-color: transparent !important;
+            background-image: none !important;
+            backdrop-filter: none !important;
+        }
+    }
 }

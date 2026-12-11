@@ -2,6 +2,29 @@
 
 All notable changes to Fluent Discord Redux are documented here. Earlier release notes are available on the [GitHub releases page](https://github.com/supersharp/Fluent-Discord-Redux/releases).
 
+## 0.0.39 - Title bar tabs and flyout polish
+
+Released 11 December 2026.
+
+### Title bar
+
+- The new Discord tabbed caption bar (the `refresh-title-bar-large` client update) is now themed: the strip is transparent so the acrylic backdrop stays visible, tabs follow the WinUI TabView style (28px pills with a translucent active fill and subtle hover fill), and the old "Discord" caption is dropped while the tab strip is mounted.
+- The "+" new-tab caption button now matches the window controls, including its hover fill.
+
+### New Tab flyout
+
+- The "+" channel picker now uses the Fluent Frost flyout surface with the Fluent stroke, 8px radius and elevation, caption-styled section labels, and WinUI list-row highlights.
+- The Frost material is hosted on the stable popout layer so the opening fade keeps its blur instead of letting the unblurred app show through.
+
+### Tooltips
+
+- Fixed the opening flicker on guild/server and folder hover flyouts: the Frost material moved to the stable tooltip layer, so flyouts are blurred from the first frame instead of showing the sharp app behind them and then snapping to the blurred surface.
+
+### Assets
+
+- `Fluent-Discord-Redux-static.theme.css` - standalone/static theme.
+- `Fluent-Discord-Redux.theme.css` - auto-updating theme stub.
+
 ## 0.0.38 - Tooltips, profile surfaces and Quests cleanup
 
 Released 23 November 2026.

@@ -92,6 +92,105 @@
 }
 
 
+// Channel tabs title bar (2026 client)
+//
+// The desktop client now renders channel tabs inside the caption bar
+// (`tabBar_lg7KTV`) and paints the opaque app-frame gradient behind them.
+// Keep the strip transparent so the acrylic backdrop stays visible, and style
+// the tabs like WinUI TabView items: transparent at rest, a translucent fill
+// for the active tab, and a subtle fill on hover.
+.theme-dark :is(.bar_3zSH5d, [class*="bar_3zSH5d"]) {
+    :is(.tabBar_lg7KTV, [class*="tabBar_lg7KTV"]) {
+        --custom-channel-tab-background: transparent !important;
+        background: transparent !important;
+
+        // Inactive tab: no fill, muted label.
+        > :is(.tab_ve0N80, [class*="tab_"]) {
+            height: 28px;
+            border-radius: $ControlRadius;
+            background-color: transparent;
+            box-shadow: none;
+            color: $TextFillColorSecondary;
+
+            &:hover {
+                background-color: $SubtleFillColorSecondary;
+                color: $TextFillColorPrimary;
+            }
+        }
+
+        // Active tab: WinUI TabView fill, and no Discord inset stroke.
+        > :is(.tabActive_ve0N80, [class*="tabActive_"]) {
+            &,
+            &:hover {
+                background-color: $LayerOnMicaBaseAltFillColor;
+                box-shadow: none;
+                color: $TextFillColorPrimary;
+            }
+        }
+    }
+
+    // The tab labels replace the app caption, so drop the old "Discord"
+    // text while the tab strip is mounted. Builds without tabs keep it.
+    &:has([class*="tabBar_"]) :is(.title_3zSH5d, [class*="title_3zSH5d"])::before {
+        content: none !important;
+    }
+
+    // "+" new-tab caption button: align with the tab pills and use the
+    // caption button fill on hover.
+    :is(.newTabButton_lg7KTV, [class*="newTabButton_lg7KTV"]) :is(.clickable_fErCLM, [class*="clickable_"]) {
+        width: 40px;
+        height: 28px;
+        border-radius: $ControlRadius;
+        color: $TextFillColorSecondary;
+
+        &:hover {
+            background-color: $ControlFillColorSecondary;
+            color: $TextFillColorPrimary;
+        }
+    }
+}
+
+// New Tab flyout
+//
+// The "+" caption button opens a channel picker. Give it the Fluent Frost
+// flyout surface. Discord fades the popout in with an opacity transition on
+// its animator wrapper, so the material is hosted on the stable positioned
+// layer; a backdrop-filter on the fading popout would drop out for the first
+// frames and let the unblurred app show through.
+.theme-dark :is(.layer_VVADeK, [class*="layer_VVADeK"]):has(:is(.popout_XEgn-F, [class*="popout_XEgn-F"])) {
+    background: $FrostGlassFillColor;
+    backdrop-filter: blur($FrostGlassBlur) brightness($FrostGlassBrightness) saturate($FrostGlassSaturate);
+    border-radius: $SurfaceRadius;
+    @include Elevation32;
+}
+
+.theme-dark :is(.popout_XEgn-F, [class*="popout_XEgn-F"]) {
+    // Surface and elevation live on the layer above.
+    background: transparent !important;
+    border-radius: $SurfaceRadius !important;
+    // Replace Discord's opaque inset stroke with the Fluent surface stroke
+    // without adding a border box.
+    box-shadow: inset 0 0 0 1px $SurfaceStrokeColorFlyout !important;
+
+    // Section labels ("Previous Channels") use the Fluent caption ramp.
+    :is(.header_XEgn-F, [class*="header_XEgn-F"]) {
+        @include TypeCaption;
+        color: $TextFillColorSecondary;
+        padding-top: 8px;
+    }
+
+    // Result rows: WinUI list-row radius and a subtle fill for the
+    // highlighted row instead of Discord's opaque selection.
+    :is(.result_z1p_cO, [class*="result_"][role="option"]) {
+        border-radius: $ControlRadius;
+
+        &[aria-selected="true"],
+        &:hover {
+            background-color: $SubtleFillColorSecondary;
+        }
+    }
+}
+
 // Change titlebar name and controls colour when app is focused
 html.theme-dark.app-focused{
     .title_3zSH5d::before{
